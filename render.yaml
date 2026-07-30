@@ -1,0 +1,20 @@
+# Render Blueprint — Lotmark demo.
+# A single always-on Node web service (not serverless), so the presenter
+# sim-state (injected recalls, clock offset) persists within one process.
+# Deploy: push this folder to a Git repo, then in Render → New → Blueprint,
+# point it at the repo. Render reads this file and provisions the service.
+services:
+  - type: web
+    name: lotmark-demo
+    runtime: node
+    plan: free                       # free spins down when idle (~30–60s cold start,
+                                      # then resets to the clean opening state — fine
+                                      # for a demo). Use "starter" for always-on.
+    # --include=dev keeps the build-time devDeps (tailwind, typescript, postcss)
+    # even though Render runs the build with NODE_ENV=production.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start       # next start binds 0.0.0.0:$PORT (Render sets PORT)
+    envVars:
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      # NEXT_PUBLIC_API_BASE is intentionally unset → same-origin /api/v1 demo mode.

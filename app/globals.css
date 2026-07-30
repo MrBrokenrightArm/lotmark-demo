@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Lotmark design tokens — canonical (mirrors design/globals.css). Components
+   reference tokens only; a theme switch swaps :root vars in both directions.
+   Self-host the OFL faces in public/fonts (no CDN → also offline-safe).
+   ============================================================================ */
+@font-face{font-family:"Hanken Grotesk";src:url("/fonts/HankenGrotesk-Medium.woff2")   format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("/fonts/HankenGrotesk-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("/fonts/HankenGrotesk-Bold.woff2")     format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans"; src:url("/fonts/IBMPlexSans-Regular.woff2")     format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans"; src:url("/fonts/IBMPlexSans-Medium.woff2")      format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans"; src:url("/fonts/IBMPlexSans-SemiBold.woff2")    format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono"; src:url("/fonts/IBMPlexMono-Regular.woff2")     format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono"; src:url("/fonts/IBMPlexMono-Medium.woff2")      format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  --brand-50:#ECF7F8; --brand-100:#D2ECEF; --brand-200:#A9DBE0; --brand-300:#74C3CC;
+  --brand-400:#3DA3B0; --brand-500:#1B8593; --brand-600:#0F6E7B; --brand-700:#0C5A66;
+  --brand-800:#0C4954; --brand-900:#0B3A43;
+  --bg:#F5F7F8; --surface:#FFFFFF; --surface-2:#ECF0F1; --surface-sunken:#EAEEF0;
+  --ink:#0E1A1D; --ink-muted:#47585D; --ink-subtle:#6C7E83;
+  --border:#D9E0E2; --border-strong:#C1CCCF; --focus:#1B8593;
+  --good:#157F55; --good-fill:#E3F3EB; --warning:#9A6314; --warning-fill:#FBEFD6;
+  --critical:#BE352E; --critical-fill:#FBE7E5; --info:#3457C5; --info-fill:#E7ECFB;
+  --on-brand:#FFFFFF; --on-crit:#FFFFFF; --on-solid:#FFFFFF;
+  --radius-0:0px; --radius-sm:3px; --radius-md:6px; --radius-lg:10px; --radius-pill:999px;
+  --shadow-1:0 1px 2px rgba(13,30,35,.06),0 1px 1px rgba(13,30,35,.04);
+  --shadow-2:0 4px 12px rgba(13,30,35,.08),0 1px 3px rgba(13,30,35,.06);
+  --shadow-3:0 12px 32px rgba(13,30,35,.16),0 2px 8px rgba(13,30,35,.10);
+  --font-display:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0B1417; --surface:#101E22; --surface-2:#16292E; --surface-sunken:#0D181B;
+  --ink:#E7EDEE; --ink-muted:#A3B3B6; --ink-subtle:#7B8D91;
+  --border:#22343A; --border-strong:#2E454C; --focus:#3DA3B0;
+  --brand-600:#3DA3B0; --brand-700:#5BB8C2;
+  --good:#46C08A; --good-fill:#0F241B; --warning:#E4B457; --warning-fill:#241C0E;
+  --critical:#F0736B; --critical-fill:#271413; --info:#7C9CF0; --info-fill:#111A33;
+  --on-brand:#04181B; --on-crit:#1A0A09; --on-solid:#04181B;
+  --shadow-1:0 1px 2px rgba(0,0,0,.40); --shadow-2:0 4px 12px rgba(0,0,0,.45); --shadow-3:0 12px 32px rgba(0,0,0,.55);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0B1417; --surface:#101E22; --surface-2:#16292E; --surface-sunken:#0D181B;
+  --ink:#E7EDEE; --ink-muted:#A3B3B6; --ink-subtle:#7B8D91;
+  --border:#22343A; --border-strong:#2E454C; --focus:#3DA3B0;
+  --brand-600:#3DA3B0; --brand-700:#5BB8C2;
+  --good:#46C08A; --good-fill:#0F241B; --warning:#E4B457; --warning-fill:#241C0E;
+  --critical:#F0736B; --critical-fill:#271413; --info:#7C9CF0; --info-fill:#111A33;
+  --on-brand:#04181B; --on-crit:#1A0A09; --on-solid:#04181B;
+  --shadow-1:0 1px 2px rgba(0,0,0,.40); --shadow-2:0 4px 12px rgba(0,0,0,.45); --shadow-3:0 12px 32px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F7F8; --surface:#FFFFFF; --surface-2:#ECF0F1; --surface-sunken:#EAEEF0;
+  --ink:#0E1A1D; --ink-muted:#47585D; --ink-subtle:#6C7E83;
+  --border:#D9E0E2; --border-strong:#C1CCCF; --focus:#1B8593;
+  --brand-600:#0F6E7B; --brand-700:#0C5A66;
+  --good:#157F55; --good-fill:#E3F3EB; --warning:#9A6314; --warning-fill:#FBEFD6;
+  --critical:#BE352E; --critical-fill:#FBE7E5; --info:#3457C5; --info-fill:#E7ECFB;
+  --on-brand:#FFFFFF; --on-crit:#FFFFFF; --on-solid:#FFFFFF;
+  color-scheme:light;
+}
+
+@layer base{
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--font-sans); font-size:14px; line-height:1.5;
+    font-variant-numeric:tabular-nums lining-nums;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; text-wrap:balance; }
+  table,.tabular{ font-variant-numeric:tabular-nums lining-nums; }
+  :where(:focus-visible){ outline:2px solid var(--focus); outline-offset:2px; }
+  ::selection{ background:var(--brand-200); }
+}
+
+/* §18.11 presenter "clean screenshot" master switch — the director's booth sets
+   data-hide-sim on <html> to suppress every clinical SIM badge at once. */
+:root[data-hide-sim="1"] .lm-sim{ display:none !important; }
+
+/* tiny spinner used by async write-back polling (top-level so it is never purged) */
+.lm-spin{ width:14px; height:14px; border:2px solid var(--info); border-right-color:transparent;
+  border-radius:50%; display:inline-block; animation:lm-spin .7s linear infinite; }
+@keyframes lm-spin{ to{ transform:rotate(360deg); } }
+
+/* message-drawer entrance (top-level so classes are never purged) */
+.lm-fade{ animation:lm-fade .18s ease-out; }
+@keyframes lm-fade{ from{ opacity:0; } to{ opacity:1; } }
+.lm-slide-in{ animation:lm-slide-in .22s cubic-bezier(.22,.61,.36,1); }
+@keyframes lm-slide-in{ from{ transform:translateX(18px); opacity:.3; } to{ transform:translateX(0); opacity:1; } }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.001ms!important; animation-iteration-count:1!important;
+    transition-duration:.001ms!important; scroll-behavior:auto!important; }
+}
